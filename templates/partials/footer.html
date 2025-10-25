@@ -1,0 +1,65 @@
+﻿{% load static %}
+
+<footer class="site-footer py-5"
+        style="background: linear-gradient(135deg, #fff200 0%, #00ff7f 100%);">
+    <div class="container">
+        <div class="row gy-4 footer-row">
+            <div class="col-md-4 footer-brand-col">
+                <div class="d-flex align-items-center gap-2 mb-3 footer-brand">
+                    <span class="fw-bold footer-brand-title">خانه</span>
+                    <img src="{% static 'img/hiva.png' %}" alt="خانه" class="footer-logo">
+                </div>
+                <p class="mb-3">
+                    ما با هدف ایجاد فرصت‌های شغلی پایدار و توانمندسازی جوامع محلی فعالیت می‌کنیم تا همراه کسب‌وکارها
+                    و خانواده‌ها باشیم.
+                </p>
+                <div class="d-flex gap-3 footer-socials">
+                    <a href="#" class="footer-social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="footer-social-link" aria-label="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="footer-social-link" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 footer-links-col">
+                <h5 class="fw-bold mb-3">لینک‌های سریع</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="{% url 'pages:home' %}">خانه</a></li>
+                    <li><a href="{% url 'products:product_list' %}">محصولات</a></li>
+                    <li><a href="{% url 'products:product_list' %}">یاوران مهربان</a></li>
+                    <li><a href="{% url 'pages:aboutus' %}">درباره ما</a></li>
+                    <li><a href="{% url 'pages:contactus' %}">تماس با ما</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h5 class="fw-bold mb-3">تماس با ما</h5>
+                <ul class="list-unstyled footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        شهری پر از آسمانی های زمین
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+989384501026">09332147263</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@hiva-eshghal.ir">info@hiva-eshghal.ir</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer-divider my-4">
+        <p class="text-center mb-0">
+            © {% now "Y" %} تمامی حقوق برای خانه هیوا محفوظ است.
+        </p>
+    </div>
+</footer>
+

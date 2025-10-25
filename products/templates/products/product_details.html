@@ -1,0 +1,684 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load humanize %}
+{% load number_filters %}
+{% block title %}{{ product.title }} - فروشگاه هیوا{% endblock %}
+
+{% block extra_css %}
+<style>
+{#:root {#}
+{#    --green: #00ff7f;#}
+{#    --yellow: #fff200;#}
+{#    --orange-electric: #ff6b35;#}
+{#    --orange-bright: #ff8c00;#}
+{#    --orange-light: #ffa500;#}
+{#    --gradient: linear-gradient(135deg, var(--green), var(--yellow));#}
+{#    --orange-gradient: linear-gradient(135deg, #ff6b35, #ff8c00, #ffa500);#}
+{#    --orange-glow: 0 0 15px rgba(255, 107, 53, 0.7);#}
+{#}#}
+:root {
+    --green: #00ff7f;
+    --yellow: #fff200;
+    --red-heart: #dc3545;
+    --red-bright: #ff4757;
+    --red-light: #ff6b81;
+    --gradient: linear-gradient(135deg, var(--green), var(--yellow));
+    --red-gradient: linear-gradient(135deg, #dc3545, #ff4757, #ff6b81);
+    --red-glow: 0 0 15px rgba(220, 53, 69, 0.7);
+}
+.product-gallery img {
+    border-radius: 10px;
+    width: 100%;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+{#__________________________________wishlist#}
+/* استایل‌های جدید برای wishlist */
+
+
+/* استایل‌های جدید برای wishlist با افکت برق قرمز */
+.wishlist-toggle {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: none;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.wishlist-toggle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transition: left 0.8s ease;
+}
+
+.wishlist-toggle:hover::before {
+    left: 100%;
+}
+
+.wishlist-toggle:hover {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.wishlist-toggle .fas.fa-heart {
+    color: var(--red-heart) !important;
+    text-shadow: var(--red-glow);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.wishlist-toggle .far.fa-heart {
+    color: #6c757d;
+    transition: all 0.4s ease;
+}
+
+.wishlist-toggle:hover .far.fa-heart {
+    color: var(--red-bright);
+    text-shadow: var(--red-glow);
+    transform: scale(1.2);
+}
+
+/* دکمه outline با افکت قرمز */
+.btn-outline-danger {
+    border: 2px solid var(--red-heart);
+    color: var(--red-heart);
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+}
+
+.btn-outline-danger::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--red-gradient);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+.btn-outline-danger:hover::before {
+    left: 0;
+}
+
+.btn-outline-danger:hover {
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--red-glow);
+    transform: translateY(-2px);
+}
+
+/* آیکون قلب روی تصویر */
+.wishlist-toggle.btn-light {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+}
+
+.wishlist-toggle.btn-light:hover {
+    background: white !important;
+    border-color: var(--red-heart);
+    box-shadow: var(--red-glow);
+}
+
+.wishlist-toggle.btn-light .fas.fa-heart {
+    animation: electricPulse 2s infinite;
+}
+
+/* انیمیشن‌ها */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes electricPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(220, 53, 69, 0.8), 0 0 30px rgba(220, 53, 69, 0.6);
+    }
+}
+
+/* استایل برای حالت لودینگ */
+.wishlist-toggle.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.wishlist-toggle.loading .fa-heart {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+{#_______________________________-#}
+.product-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 1rem;
+}
+
+.add-to-cart-btn {
+    background: var(--gradient);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+}
+.add-to-cart-btn:hover {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+
+.nav-tabs {
+    border-bottom: 2px solid #eee;
+}
+.nav-tabs .nav-link {
+    border: none;
+    color: #555;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.nav-tabs .nav-link.active {
+    border-bottom: 3px solid var(--green);
+    color: var(--green);
+}
+.tab-content {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    padding: 25px;
+}
+
+.feature-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+.feature-table td:first-child {
+    font-weight: bold;
+    width: 40%;
+    color: #333;
+}
+
+.comment-box {
+    background: #f8f9fc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.comment-author {
+    font-weight: 600;
+    color: #333;
+}
+.comment-date {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+
+{#________________________________#}
+.related-products h3 {
+    background: linear-gradient(135deg, #00ff7f, #fff200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.related-slider {
+    scroll-behavior: smooth;
+}
+
+.related-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+}
+
+.related-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.related-card img {
+    border-radius: 15px 15px 0 0;
+    height: 180px;
+    object-fit: cover;
+}
+{#_________________________________________#}
+.recently-viewed h3 {
+    background: linear-gradient(135deg, #00ff7f, #fff200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.recent-slider {
+    scroll-behavior: smooth;
+}
+
+.recent-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+}
+
+.recent-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.recent-card img {
+    border-radius: 15px 15px 0 0;
+    height: 180px;
+    object-fit: cover;
+}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="row">
+        <!-- تصویر محصول -->
+    <div class="col-lg-5 mb-4">
+      <div class="product-gallery position-relative">
+        {% if product.primary_image_url %}
+          <img src="{{ product.primary_image_url }}" alt="{{ product.title }}">
+        {% else %}
+          <img src="{% static 'img/products/default.jpg' %}" alt="بدون تصویر">
+        {% endif %}
+
+        <!-- آیکون علاقه‌مندی روی تصویر -->
+<div class="position-absolute top-0 end-0 p-3">
+    <button class="btn btn-light btn-lg rounded-circle shadow wishlist-toggle"
+            data-product-id="{{ product.id }}"
+            data-is-in-wishlist="{{ is_in_wishlist|yesno:'true,false' }}"
+            data-csrf-token="{{ csrf_token }}"
+            style="width: 50px; height: 50px;">
+        <i class="{% if is_in_wishlist %}fas text-danger{% else %}far{% endif %} fa-heart fs-5"></i>
+    </button>
+</div>
+      </div>
+    </div>
+    <!-- جزئیات محصول -->
+    <div class="col-lg-7">
+      <h1 class="product-title">{{ product.title }}</h1>
+      <p class="text-muted">{{ product.short_description }}</p>
+
+      <div class="d-flex align-items-center mb-3">
+        {% if active_discount %}
+          <span class="product-price">{{ final_price|intcomma:False|translate_number }} تومان</span>
+          <span class="old-price ms-3">{{ product.unit_price|intcomma:False|translate_number }} تومان</span>
+        {% else %}
+          <span class="product-price">{{ product.unit_price|intcomma:False|translate_number}} تومان</span>
+        {% endif %}
+      </div>
+
+      <form action="{% url 'carts:add_to_cart' product.id %}"
+            method="post"
+            class="mb-3 js-add-to-cart-form"
+            data-add-to-cart
+            data-product-id="{{ product.id }}"
+            data-product-name="{{ product.title }}"
+            data-ajax-url="{% url 'carts:ajax_add_to_cart' product.id %}">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" class="form-control d-inline-block w-auto me-2">
+        <input type="hidden" name="inplace" value="false">
+        <button type="submit" class="add-to-cart-btn">
+          <i class="btn-cart"></i> افزودن به سبد خرید
+        </button>
+      </form>
+
+
+{#        <!-- دکمه علاقه‌مندی با استایل نارنجی -->#}
+        <button class="btn btn-outline-orange wishlist-toggle flex-shrink-0"
+                data-product-id="{{ product.id }}"
+                data-is-in-wishlist="{{ is_in_wishlist|yesno:'true,false' }}"
+{#                data-add-url="{% url 'products:add_to_wishlist_ajax' %}"#}
+{#                data-remove-url="{% url 'products:remove_from_wishlist_ajax' %}"#}
+                data-csrf-token="{{ csrf_token }}"
+                style="min-width: 180px;">
+          <i class="{% if is_in_wishlist %}fas{% else %}far{% endif %} fa-heart me-2"></i>
+          <span class="wishlist-text">
+            {% if is_in_wishlist %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}
+          </span>
+        </button>
+
+    <!-- در product_detail.html -->
+{% if not user.is_authenticated %}
+<div class="card border-info mb-4">
+  <div class="card-body bg-light">
+    <div class="d-flex align-items-center">
+      <div class="flex-shrink-0">
+        <i class="fas fa-heart text-danger fa-2x me-3"></i>
+      </div>
+      <div class="flex-grow-1">
+        <h6 class="card-title mb-1">لیست علاقه‌مندی‌های شما</h6>
+        <p class="card-text mb-0 small">
+          برای ذخیره این محصول در علاقه‌مندی‌ها،
+          <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="text-primary fw-bold text-decoration-none">وارد شوید</a>
+          یا
+          <a href="{% url 'accounts:signup' %}" class="text-primary fw-bold text-decoration-none">حساب جدید بسازید</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+
+      <p class="text-muted">دسته‌بندی:
+        <a href="{{ product.category.get_absolute_url }}" class="text-decoration-none text-success">
+          {{ product.category.title }}
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- تب‌ها -->
+  <ul class="nav nav-tabs mt-5" id="productTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">توضیحات</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="features-tab" data-bs-toggle="tab" data-bs-target="#features" type="button" role="tab">ویژگی‌ها</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="comments-tab" data-bs-toggle="tab" data-bs-target="#comments" type="button" role="tab">نظرات کاربران</button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="productTabsContent">
+    <!-- توضیحات -->
+    <div class="tab-pane fade show active" id="desc" role="tabpanel">
+      <h4 class="mb-3">توضیحات محصول</h4>
+      <p>{{ product.description|safe }}</p>
+    </div>
+
+    <!-- ویژگی‌ها -->
+    <div class="tab-pane fade" id="features" role="tabpanel">
+      <h4 class="mb-3">مشخصات فنی</h4>
+      {% if product.features.exists %}
+        <table class="feature-table w-100">
+          {% for f in product.features.all %}
+          <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.value }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p class="text-muted">ویژگی خاصی برای این محصول ثبت نشده است.</p>
+      {% endif %}
+    </div>
+
+    <!-- نظرات -->
+    <div class="tab-pane fade" id="comments" role="tabpanel">
+      <h4 class="mb-3">نظرات کاربران</h4>
+
+      {% for comment in comments %}
+        <div class="comment-box">
+          <div class="d-flex justify-content-between">
+            <span class="comment-author">{{ comment.author.username }}</span>
+            <span class="comment-date">{{ comment.created_at|naturaltime }}</span>
+          </div>
+          <p class="mt-2">{{ comment.text }}</p>
+        </div>
+      {% empty %}
+        <p class="text-muted">هنوز نظری ثبت نشده است.</p>
+      {% endfor %}
+
+      {% if user.is_authenticated %}
+      <h5 class="mt-4">ارسال نظر جدید</h5>
+      <form action="{% url 'products:add_comment' product.id %}" method="post">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit" class="btn btn-success mt-2">ارسال نظر</button>
+      </form>
+      {% else %}
+      <p class="text-muted mt-3">
+        برای ارسال نظر باید <a href="{% url 'accounts:login' %}" class="text-success">وارد شوید</a>.
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+    <hr class="my-5">
+
+<section class="related-products mt-5">
+  <h3 class="mb-4 text-center fw-bold">محصولات مرتبط</h3>
+
+  {% if related_products %}
+  <div class="related-slider d-flex overflow-auto gap-4 pb-3">
+    {% for item in related_products %}
+    <div class="related-card flex-shrink-0" style="width: 220px;">
+      <a href="{{ item.get_absolute_url }}" class="text-decoration-none text-dark">
+        <div class="card shadow-sm h-100 border-0">
+          {% if item.primary_image_url %}
+          <img src="{{ item.primary_image_url }}" class="card-img-top" alt="{{ item.title }}">
+          {% else %}
+          <img src="{% static 'img/products/default.jpg' %}" class="card-img-top" alt="O_U^U+ O�O�U^UOO�">
+          {% endif %}
+          <div class="card-body text-center">
+            <h6 class="fw-semibold">{{ item.title|truncatechars:40 }}</h6>
+            {% if item.get_best_discount %}
+              <div>
+                <span class="text-success fw-bold">{{ item.get_final_price|intcomma:False|translate_number }} تومان</span><br>
+                <small class="text-muted text-decoration-line-through">{{ item.unit_price|intcomma:False|translate_number }}</small>
+              </div>
+            {% else %}
+              <span class="fw-bold text-dark">{{ item.unit_price|intcomma:False|translate_number }} تومان</span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="text-muted text-center">محصول مشابهی برای نمایش وجود ندارد.</p>
+  {% endif %}
+</section>
+
+<hr class="my-5">
+
+<section class="recently-viewed mt-5">
+  <h3 class="mb-4 text-center fw-bold">محصولات اخیراً مشاهده‌شده</h3>
+
+  {% if recently_viewed_products %}
+  <div class="recent-slider d-flex overflow-auto gap-4 pb-3">
+    {% for item in recently_viewed_products %}
+    <div class="recent-card flex-shrink-0" style="width: 220px;">
+      <a href="{{ item.get_absolute_url }}" class="text-decoration-none text-dark">
+        <div class="card shadow-sm h-100 border-0">
+          {% if item.primary_image_url %}
+          <img src="{{ item.primary_image_url }}" class="card-img-top" alt="{{ item.title }}">
+          {% else %}
+          <img src="{% static 'img/products/default.jpg' %}" class="card-img-top" alt="O_U^U+ O�O�U^UOO�">
+          {% endif %}
+          <div class="card-body text-center">
+            <h6 class="fw-semibold">{{ item.title|truncatechars:40 }}</h6>
+            <span class="fw-bold text-dark">{{ item.get_final_price|intcomma:False|translate_number }} تومان</span>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="text-muted text-center">شما هنوز محصولی را مشاهده نکرده‌اید.</p>
+  {% endif %}
+</section>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const wishlistToggles = document.querySelectorAll('.wishlist-toggle');
+
+    wishlistToggles.forEach(button => {
+        button.addEventListener('click', async function(e) {
+            e.preventDefault();
+
+            const productId = this.dataset.productId;
+            const isInWishlist = this.dataset.isInWishlist === 'true';
+            const csrfToken = this.dataset.csrfToken;
+
+            // استفاده از URL‌های AJAX
+            const url = isInWishlist ?
+                '/products/wishlist/ajax/remove/' :
+                '/products/wishlist/ajax/add/';
+
+            // حالت لودینگ
+            this.classList.add('loading');
+            const originalTransform = this.style.transform;
+            this.style.transform = 'scale(0.95)';
+
+            try {
+                const formData = new FormData();
+                formData.append('product_id', productId);
+                formData.append('csrfmiddlewaretoken', csrfToken);
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: formData
+                });
+
+                // مدیریت خطای 401 (لاگین نبودن کاربر)
+                if (response.status === 401) {
+                    const result = await response.json();
+                    if (confirm(result.message + '\n\nآیا می‌خواهید به صفحه ورود بروید؟')) {
+                        window.location.href = '{% url "accounts:login" %}?next=' + encodeURIComponent(window.location.pathname);
+                    }
+                    return;
+                }
+
+                // بررسی سایر خطاهای HTTP
+                if (!response.ok) {
+                    throw new Error(`خطای HTTP: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // مدیریت پاسخ موفق
+                if (data.status === 'success' || data.status === 'info') {
+                    let newState;
+                    if (data.action === 'added' || data.action === 'already_exists') {
+                        newState = true;
+                    } else if (data.action === 'removed' || data.action === 'not_found') {
+                        newState = false;
+                    } else {
+                        newState = data.in_wishlist !== undefined ? data.in_wishlist : !isInWishlist;
+                    }
+
+                    // بروزرسانی UI
+                    updateWishlistUI(this, newState);
+                    showToast(data.message, 'success');
+
+                } else if (data.status === 'error') {
+                    showToast(data.message, 'error');
+                }
+
+            } catch (error) {
+                console.error('خطای Wishlist:', error);
+                showToast('خطا در ارتباط با سرور', 'error');
+            } finally {
+                this.classList.remove('loading');
+                this.style.transform = originalTransform;
+            }
+        });
+    });
+
+    function updateWishlistUI(button, inWishlist) {
+        button.dataset.isInWishlist = inWishlist;
+
+        // بروزرسانی آیکون
+        const icons = button.querySelectorAll('i');
+        icons.forEach(icon => {
+            if (inWishlist) {
+                icon.className = 'fas fa-heart text-danger';
+                icon.style.animation = 'heartbeat 1.5s ease-in-out';
+            } else {
+                icon.className = 'far fa-heart';
+                icon.style.animation = '';
+            }
+        });
+
+        // افکت موفقیت
+        button.style.transform = 'scale(1.1)';
+        setTimeout(() => button.style.transform = '', 300);
+    }
+
+    function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `position-fixed top-0 end-0 m-4 p-3 rounded shadow-lg border-0 text-white ${
+            type === 'success' ? 'bg-success' :
+            type === 'error' ? 'bg-danger' : 'bg-warning'
+        }`;
+        toast.style.zIndex = '9999';
+        toast.style.minWidth = '300px';
+        toast.style.opacity = '0';
+        toast.style.transition = 'all 0.3s ease';
+
+        toast.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <span>${message}</span>
+                <button type="button" class="btn-close btn-close-white"
+                        onclick="this.parentElement.parentElement.remove()"></button>
+            </div>
+        `;
+
+        document.body.appendChild(toast);
+        setTimeout(() => toast.style.opacity = '1', 10);
+
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

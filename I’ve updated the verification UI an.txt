@@ -1,0 +1,52 @@
+I’ve updated the verification UI and form to 5 digits and attempted to run migrations. Your installed venv points to a missing Python, so I couldn’t run them locally without installing dependencies.
+
+What I Changed
+
+5‑digit form validation:
+hivashop/accounts/forms.py:127 max/min length → 5
+Placeholder → xxxxx
+Verify OTP page (user sign‑up):
+hivashop/accounts/templates/accounts/verify_otp.html:23 label → “کد تأیید ۵ رقمی”
+hivashop/accounts/templates/accounts/verify_otp.html:27 input maxlength="5"
+hivashop/accounts/templates/accounts/verify_otp.html:29 placeholder → -----
+hivashop/accounts/templates/accounts/verify_otp.html:189 auto‑submit length check → 5
+Password reset verify pages:
+hivashop/accounts/templates/accounts/reset_password_verify.html:18 label → “کد تأیید ۵ رقمی”
+hivashop/accounts/templates/accounts/reset_password_verify.html:20 input maxlength="5"
+hivashop/accounts/templates/accounts/verify_password_reset_otp.html:18 label → “کد تأیید ۵ رقمی”
+hivashop/accounts/templates/accounts/verify_password_reset_otp.html:20 input maxlength="5"
+Note: Phone change OTP and resend OTP already unified earlier, and migration for phone_change_otp (5 chars) is added:
+
+hivashop/accounts/migrations/0005_alter_customuser_phone_change_otp.py:1
+Run Migrations
+Your .venv points to a non‑existent Python (error shows a path under another user). Easiest is to create a fresh venv and install deps.
+
+Create/activate venv
+Windows (PowerShell):
+cd hivashop
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+Install requirements
+pip install -r requirements.txt
+Apply migrations
+python manage.py migrate
+If MySQL isn’t ready, confirm your .env has correct DB settings and that MySQL is running (host localhost, port 3306).
+
+Quick Local Check
+
+Validate project
+python manage.py check
+Run a minimal test for signup and OTP views (Django test runner):
+python manage.py test accounts.tests.test_views.TestSignUpView --verbosity 2
+python manage.py test accounts.tests.integration.TestFullRegistrationFlow --verbosity 2
+Run the server
+python manage.py runserver
+Manual flow
+Go to /accounts/signup/, register with a phone.
+You should receive “کد تایید شما {otp_code}” (5 digits) via Asanak.
+Enter the 5‑digit OTP on /accounts/verify_otp/.
+Resend OTP will also send a 5‑digit code through Asanak.
+Heads‑Up
+
+Your old .venv was tied to a different Python install and couldn’t run; replacing it as above fixes that.
+If you want me to also change the password‑reset backend to use 5 digits (forms/validators and any code paths specific to reset flows), I can align that too.

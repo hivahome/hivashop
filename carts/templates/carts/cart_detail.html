@@ -1,0 +1,411 @@
+{% extends "_base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}سبد خرید{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-page {
+        padding: 2rem 0;
+    }
+
+    .cart-summary {
+        position: sticky;
+        top: 1.5rem;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(15, 67, 43, 0.08);
+        padding: 1.5rem;
+    }
+
+    .summary-item,
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: .75rem;
+        font-size: .95rem;
+    }
+
+    .summary-total {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #046c4e;
+    }
+
+    .cart-item-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(15, 67, 43, 0.05);
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cart-item-card .product-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: .35rem;
+    }
+
+    .cart-item-card .unit-price {
+        color: #64748b;
+        font-size: .9rem;
+    }
+
+    .quantity-control {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #cbd5f5;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .quantity-control button {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: #f1f5f9;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .quantity-control input {
+        width: 56px;
+        border: 0;
+        text-align: center;
+        font-weight: 600;
+        background: transparent;
+    }
+
+    .quantity-control button:hover {
+        background: #22c55e;
+        color: #fff;
+    }
+
+    .remove-item-btn {
+        color: #ef4444;
+        font-size: .9rem;
+        border: 0;
+        background: transparent;
+    }
+
+    .remove-item-btn:hover {
+        text-decoration: underline;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 4rem 0;
+    }
+
+    .toast-banner {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 1055;
+        padding: .75rem 1.25rem;
+        border-radius: 10px;
+        box-shadow: 0 15px 30px rgba(15, 67, 43, 0.2);
+        color: #fff;
+        display: none;
+    }
+
+    .toast-success {
+        background: linear-gradient(135deg, #22c55e, #15803d);
+    }
+
+    .toast-error {
+        background: linear-gradient(135deg, #ef4444, #b91c1c);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="cart-page container">
+    <div class="toast-banner" id="toast-banner"></div>
+    <form id="cart-csrf-token" style="display:none;">{% csrf_token %}</form>
+
+    <h1 class="mb-4 fw-bold">سبد خرید</h1>
+
+    {% if cart_items %}
+    <div class="row gy-4">
+        <div class="col-lg-8">
+            {% for item in cart_items %}
+            <article class="cart-item-card" data-cart-item data-product-id="{{ item.product_id }}">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-2 text-center">
+                        {% if item.product_image_url %}
+                        <img src="{{ item.product_image_url }}" alt="{{ item.product_title }}" class="img-fluid rounded">
+                        {% else %}
+                        <div class="bg-light rounded p-4 text-muted">بدون تصویر</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="product-title">{{ item.product_title }}</div>
+                        <div class="unit-price">قیمت واحد: {{ item.product_unit_price|intcomma }} تومان</div>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-center gap-3">
+                        <div class="quantity-control" data-quantity>
+                            <button type="button" class="btn-decrease" aria-label="کاهش">-</button>
+                            <input type="number" min="1" value="{{ item.quantity }}" aria-label="تعداد">
+                            <button type="button" class="btn-increase" aria-label="افزایش">+</button>
+                        </div>
+                    </div>
+                    <div class="col-md-2 text-md-end">
+                        <div class="fw-semibold" data-item-total>{{ item.total_price_display }}</div>
+                    </div>
+                    <div class="col-md-1 text-md-end">
+                        <button type="button" class="remove-item-btn" data-remove>حذف</button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a href="{% url 'products:product_list' %}" class="btn btn-outline-success">
+                    ادامه خرید
+                </a>
+                <button type="button" class="btn btn-outline-danger" id="clear-cart-btn">
+                    خالی کردن سبد
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <aside class="cart-summary" id="cart-summary">
+                <h2 class="h5 fw-bold mb-3">خلاصه سفارش</h2>
+
+                <div class="summary-item">
+                    <span>تعداد اقلام</span>
+                    <span id="summary-total-items">{{ cart_totals.total_items }}</span>
+                </div>
+                <div class="summary-item">
+                    <span>جمع جزء</span>
+                    <span id="summary-subtotal">{{ cart_totals.formatted_subtotal }}</span>
+                </div>
+                <div class="summary-item text-success">
+                    <span>تخفیف</span>
+                    <span id="summary-discount">{{ cart_totals.formatted_discount }}</span>
+                </div>
+
+                {% if shipping_methods %}
+                <div class="summary-item flex-column align-items-start">
+                    <label for="shipping-method" class="form-label mb-2">روش ارسال</label>
+                    <select id="shipping-method" class="form-select">
+                        {% for method in shipping_methods %}
+                        <option value="{{ method.id }}" {% if method.id == selected_shipping_method_id %}selected{% endif %}>
+                            {{ method.name }}{% if method.base_cost %} - {{ method.base_cost|intcomma }} تومان{% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+
+                <div class="summary-item">
+                    <span>هزینه ارسال</span>
+                    <span id="summary-shipping">{{ cart_totals.formatted_shipping_cost }}</span>
+                </div>
+                <div class="summary-item">
+                    <span>جمع پس از تخفیف</span>
+                    <span id="summary-after-discount">{{ cart_totals.formatted_total_after_discount }}</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>مبلغ قابل پرداخت</span>
+                    <span id="summary-grand-total">{{ cart_totals.formatted_grand_total }}</span>
+                </div>
+
+                <a href="{% url 'orders:order_create' %}" class="btn btn-success w-100 mt-3">
+                    ادامه فرایند خرید
+                </a>
+            </aside>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-cart">
+        <h2 class="mb-3">سبد خرید شما خالی است</h2>
+        <p class="text-muted mb-4">برای شروع خرید، به فروشگاه ما سر بزنید.</p>
+        <a href="{% url 'products:product_list' %}" class="btn btn-success">مشاهده محصولات</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || getCookie('csrftoken');
+
+    function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return '';
+    }
+
+    function showToast(message, type = 'success') {
+        const banner = document.getElementById('toast-banner');
+        if (!banner) return;
+        banner.textContent = message;
+        banner.className = `toast-banner toast-${type}`;
+        banner.style.display = 'block';
+        setTimeout(() => {
+            banner.style.display = 'none';
+        }, 2500);
+    }
+
+    function refreshTotals(totals) {
+        if (!totals) return;
+        const mapping = {
+            'summary-total-items': totals.total_items,
+            'summary-subtotal': totals.formatted_subtotal,
+            'summary-discount': totals.formatted_discount,
+            'summary-shipping': totals.formatted_shipping_cost,
+            'summary-after-discount': totals.formatted_total_after_discount,
+            'summary-grand-total': totals.formatted_grand_total,
+        };
+        Object.entries(mapping).forEach(([id, value]) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        });
+    }
+
+    async function postJSON(url, data) {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRFToken': csrfToken,
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams(data),
+        });
+        return response.json();
+    }
+
+    function handleItemUpdate(productId, payload) {
+        const card = document.querySelector(`[data-cart-item][data-product-id="${productId}"]`);
+        if (!card) return;
+
+        if (payload) {
+            const quantityInput = card.querySelector('[data-quantity] input[type="number"]');
+            if (quantityInput) quantityInput.value = payload.quantity;
+
+            const totalElement = card.querySelector('[data-item-total]');
+            if (totalElement) totalElement.textContent = payload.formatted_total_price;
+        } else {
+            card.remove();
+        }
+
+        if (!document.querySelector('[data-cart-item]')) {
+            window.location.reload();
+        }
+    }
+
+    function attachQuantityHandlers() {
+        document.querySelectorAll('[data-cart-item]').forEach(card => {
+            const productId = card.dataset.productId;
+            const quantityInput = card.querySelector('[data-quantity] input[type="number"]');
+            const decreaseBtn = card.querySelector('.btn-decrease');
+            const increaseBtn = card.querySelector('.btn-increase');
+
+            const updateQuantity = (newValue) => {
+                if (newValue <= 0) {
+                    removeItem(productId);
+                    return;
+                }
+                postJSON(`{% url 'carts:ajax_update_cart_item' 0 %}`.replace('/0/', `/${productId}/`), {
+                    quantity: newValue,
+                }).then(data => {
+                    if (data.success) {
+                        handleItemUpdate(productId, data.item);
+                        refreshTotals(data.totals);
+                        showToast(data.message, 'success');
+                    } else {
+                        showToast(data.message, 'error');
+                        quantityInput.value = quantityInput.dataset.lastValue || 1;
+                    }
+                });
+            };
+
+            quantityInput.dataset.lastValue = quantityInput.value;
+
+            decreaseBtn.addEventListener('click', () => {
+                const current = parseInt(quantityInput.value, 10) || 1;
+                quantityInput.value = Math.max(0, current - 1);
+                updateQuantity(parseInt(quantityInput.value, 10));
+            });
+
+            increaseBtn.addEventListener('click', () => {
+                const current = parseInt(quantityInput.value, 10) || 1;
+                quantityInput.value = current + 1;
+                updateQuantity(parseInt(quantityInput.value, 10));
+            });
+
+            quantityInput.addEventListener('change', () => {
+                const current = parseInt(quantityInput.value, 10);
+                if (!isNaN(current)) {
+                    updateQuantity(current);
+                }
+            });
+
+            card.querySelector('[data-remove]').addEventListener('click', () => {
+                removeItem(productId);
+            });
+        });
+    }
+
+    function removeItem(productId) {
+        postJSON(`{% url 'carts:ajax_remove_from_cart' 0 %}`.replace('/0/', `/${productId}/`), {})
+            .then(data => {
+                if (data.success) {
+                    handleItemUpdate(productId, null);
+                    refreshTotals(data.totals);
+                    showToast(data.message, 'success');
+                } else {
+                    showToast(data.message, 'error');
+                }
+            });
+    }
+
+    function attachSummaryHandlers() {
+        const clearBtn = document.getElementById('clear-cart-btn');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                postJSON(`{% url 'carts:ajax_clear_cart' %}`, {}).then(data => {
+                    if (data.success) {
+                        showToast(data.message, 'success');
+                        window.location.reload();
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                });
+            });
+        }
+
+        const shippingSelect = document.getElementById('shipping-method');
+        if (shippingSelect) {
+            shippingSelect.addEventListener('change', () => {
+                postJSON(`{% url 'carts:ajax_update_shipping' %}`, {
+                    shipping_method: shippingSelect.value,
+                }).then(data => {
+                    if (data.success) {
+                        refreshTotals(data.totals);
+                        showToast(data.message, 'success');
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                });
+            });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        attachQuantityHandlers();
+        attachSummaryHandlers();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="dbadabfb-fee3-4bc3-bca3-ed244acb10b7" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sayareh33&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sayareh33/Oct5.git&quot;,
+    &quot;accountId&quot;: &quot;63ea1168-4bb8-44a1-a77f-7c67446fae9f&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="proportion" value="0.6420745" />
+    <option name="showPreview" value="true" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="32pxZn9iFgjH7z9i5GJrgBofAxm" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="autoscrollToSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="openDirectoriesWithSingleClick" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_directory_selection&quot;: &quot;D:/PROJECTS/Hiva/hivashop/charity&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/PROJECTS/Hiva/hivashop/static/css&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\PROJECTS\Hiva\hivashop\static\css" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\static\img" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\static\fonts\vazir" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\static\img\blog" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\charity" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\PROJECTS\Hiva\hivashop\carts\templates\carts" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\static\img" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\carts" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\templates\partials" />
+      <recent name="D:\PROJECTS\Hiva\hivashop\templates" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-e768b9ed790e-JavaScript-PY-243.21565.199" />
+        <option value="bundled-python-sdk-cab1f2013843-4ae2d6a61b08-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-243.21565.199" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="dbadabfb-fee3-4bc3-bca3-ed244acb10b7" name="Changes" comment="" />
+      <created>1758131373311</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1758131373311</updated>
+      <workItem from="1758131374491" duration="5065000" />
+      <workItem from="1758173975645" duration="176000" />
+      <workItem from="1758175471618" duration="3253000" />
+      <workItem from="1758245678616" duration="1080000" />
+      <workItem from="1758248259212" duration="814000" />
+      <workItem from="1758297406756" duration="85000" />
+      <workItem from="1759644652689" duration="8010000" />
+      <workItem from="1759663882927" duration="4464000" />
+      <workItem from="1759680258025" duration="5366000" />
+      <workItem from="1759685860663" duration="3524000" />
+      <workItem from="1759714104428" duration="3051000" />
+      <workItem from="1759729673949" duration="5564000" />
+      <workItem from="1759749621444" duration="8159000" />
+      <workItem from="1759765658558" duration="210000" />
+      <workItem from="1759804786114" duration="601000" />
+      <workItem from="1759811802166" duration="18457000" />
+      <workItem from="1759842728962" duration="1569000" />
+      <workItem from="1759847443702" duration="131000" />
+      <workItem from="1759848379933" duration="6165000" />
+      <workItem from="1759925354563" duration="12735000" />
+      <workItem from="1759940237920" duration="2782000" />
+      <workItem from="1759943056176" duration="7381000" />
+      <workItem from="1759951452890" duration="5120000" />
+      <workItem from="1759972390161" duration="6397000" />
+      <workItem from="1759985557036" duration="5929000" />
+      <workItem from="1760013690521" duration="13143000" />
+      <workItem from="1760037981351" duration="3084000" />
+      <workItem from="1760059567733" duration="3783000" />
+      <workItem from="1760072676110" duration="8143000" />
+      <workItem from="1760099525517" duration="7944000" />
+      <workItem from="1760114055975" duration="1128000" />
+      <workItem from="1760196613431" duration="11863000" />
+      <workItem from="1760271852440" duration="2122000" />
+      <workItem from="1760320977738" duration="14189000" />
+      <workItem from="1760346697303" duration="2008000" />
+      <workItem from="1760358522180" duration="966000" />
+      <workItem from="1760373113001" duration="3848000" />
+      <workItem from="1760406453836" duration="7040000" />
+      <workItem from="1760418625638" duration="3800000" />
+      <workItem from="1760437063722" duration="1508000" />
+      <workItem from="1760446771902" duration="1476000" />
+      <workItem from="1760457714104" duration="5079000" />
+      <workItem from="1760531890932" duration="20183000" />
+      <workItem from="1760605708869" duration="2716000" />
+      <workItem from="1760620265173" duration="2968000" />
+      <workItem from="1760632850085" duration="10877000" />
+      <workItem from="1760874074458" duration="1834000" />
+      <workItem from="1760880518592" duration="873000" />
+      <workItem from="1761278722293" duration="5885000" />
+      <workItem from="1761287054756" duration="2911000" />
+      <workItem from="1761318482482" duration="12645000" />
+      <workItem from="1761396108147" duration="1606000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <ignored-roots>
+      <path value="$PROJECT_DIR$" />
+    </ignored-roots>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/charity/views.py</url>
+          <line>289</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
